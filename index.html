@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compara Azi - Oferte Supermarketuri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        
+        header h1 span {
+            color: #e74c3c;
+        }
+        
+        header p {
+            font-size: 1rem;
+            color: #bdc3c7;
+        }
+        
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .filter-group {
+            margin-bottom: 15px;
+        }
+        
+        .filter-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .filter-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #f8f9fa;
+            color: #333;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            background: #f8f9fa;
+            color: #555;
+        }
+        
+        .filter-btn:hover {
+            background: #e9ecef;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .product-header {
+            padding: 15px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .store-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .store-badge.kaufland {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .store-badge.penny {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .store-badge.lidl {
+            background: #000;
+            color: white;
+        }
+        
+        .store-badge.auchan {
+            background: #e67e22;
+            color: white;
+        }
+        
+        .product-name {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+        
+        .product-body {
+            padding: 15px;
+        }
+        
+        .prices {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .old-price {
+            font-size: 0.85rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .new-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .new-price.red {
+            color: #e74c3c;
+        }
+        
+        .discount {
+            display: inline-block;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .card-price {
+            display: inline-block;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+            font-weight: 600;
+        }
+        
+        .category {
+            font-size: 0.75rem;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .affiliate-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.2s;
+        }
+        
+        .affiliate-btn:hover {
+            background: linear-gradient(135deg, #2980b9, #1f6391);
+        }
+        
+        .stats {
+            text-align: center;
+            color: #bdc3c7;
+            margin-top: 30px;
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>COMPARA <span>AZI</span></h1>
+            <p>Oferte din supermarkete</p>
+        </header>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label class="filter-label">Locatia ta:</label>
+                <select class="search-box" id="locationSelect">
+                    <option value="">Alege orasul...</option>
+                    <option value="galati">Galati</option>
+                    <option value="barlad">Barlad</option>
+                    <option value="tecuador">Tecuci</option>
+                </select>
+            </div>
+            
+            <input type="text" class="search-box" id="searchInput" placeholder="Cauta produs...">
+            
+            <div class="filter-group">
+                <label class="filter-label">Magazin:</label>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterStore('all', this)">Toate</button>
+                    <button class="filter-btn" onclick="filterStore('kaufland', this)">Kaufland</button>
+                    <button class="filter-btn" onclick="filterStore('penny', this)">Penny</button>
+                    <button class="filter-btn" onclick="filterStore('lidl', this)">Lidl</button>
+                    <button class="filter-btn" onclick="filterStore('auchan', this)">Auchan</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+        </div>
+        
+        <div class="stats" id="stats"></div>
+    </div>
+
+    <script>
+        const products = [
+            // Kaufland (extrase automat azi 03.03.2026)
+            { name: "Sadu Tocana de legume", oldPrice: 6.99, newPrice: 2.99, discount: 50, store: "kaufland", category: "Alimente de baza", unit: "300 g" },
+            { name: "Naturelle Servetele umede 10 buc", oldPrice: 1.51, newPrice: 0.79, discount: 47, store: "kaufland", category: "Bebelusi", unit: "10 buc" },
+            { name: "Agros Suc 8 fructe", oldPrice: 12.25, newPrice: 6.99, discount: 42, store: "kaufland", category: "Bauturi", unit: "1 l" },
+            { name: "Fairy Capsule vase 88 buc", oldPrice: 139.00, newPrice: 79.99, discount: 42, store: "kaufland", category: "Curatenie", unit: "88 buc" },
+            { name: "Cristim Cremwursti polonezi", oldPrice: 3.76, newPrice: 2.19, discount: 41, store: "kaufland", category: "Carne", unit: "100 g" },
+            { name: "Baby Zaya Servetele copii 84 buc", oldPrice: 8.53, newPrice: 4.99, discount: 41, store: "kaufland", category: "Bebelusi", unit: "84 buc" },
+            { name: "Struguri rose/negri 500g", oldPrice: 14.99, newPrice: 8.99, discount: 40, store: "kaufland", category: "Fructe", unit: "500 g" },
+            { name: "Catty Appetite Hrana pisici 3kg", oldPrice: 28.50, newPrice: 17.59, discount: 38, store: "kaufland", category: "Animale", unit: "3 kg" },
+            { name: "Mamouth Masline negre 100g", oldPrice: 2.85, newPrice: 1.79, discount: 37, store: "kaufland", category: "Alimente de baza", unit: "100 g" },
+            { name: "Portocale", oldPrice: 6.99, newPrice: 4.49, discount: 35, store: "kaufland", category: "Fructe", unit: "1 kg" },
+            { name: "Olympus Iaurt High Protein", oldPrice: 6.09, newPrice: 3.99, discount: 34, store: "kaufland", category: "Lactate", unit: "200 g" },
+            { name: "Mango", oldPrice: 7.49, newPrice: 4.99, discount: 33, store: "kaufland", category: "Fructe", unit: "1 buc" },
+            { name: "Aldis Specialitate Piept pui", oldPrice: 6.39, newPrice: 4.29, discount: 32, store: "kaufland", category: "Carne", unit: "100 g" },
+            { name: "Capsune 500g", oldPrice: null, newPrice: 17.99, discount: null, store: "kaufland", category: "Fructe", unit: "500 g" },
+            { name: "Jacobs Kronung Cafea", oldPrice: 13.99, newPrice: 9.99, discount: 28, store: "kaufland", category: "Cafea", unit: "100 g" },
+            { name: "Frosta Batoane peste 450g", oldPrice: 21.39, newPrice: 14.99, discount: 29, store: "kaufland", category: "Peste", unit: "450 g" },
+            { name: "K-Classic Branza Gouda felii", oldPrice: 6.69, newPrice: 4.99, discount: 25, store: "kaufland", category: "Lactate", unit: "150 g" },
+            { name: "Hochland Telemea 1kg", oldPrice: 58.49, newPrice: 46.39, discount: 20, store: "kaufland", category: "Lactate", unit: "1 kg" },
+            { name: "Piramida Vinete coapte 1kg", oldPrice: 14.49, newPrice: 9.99, discount: 31, store: "kaufland", category: "Alimente de baza", unit: "1 kg" },
+            { name: "K-Classic Pizza pe vatra 3x350g", oldPrice: 24.29, newPrice: 21.69, discount: 10, store: "kaufland", category: "Alimente de baza", unit: "1050 g" },
+            
+            // Penny
+            { name: "ROȘII", oldPrice: null, newPrice: 9.99, discount: null, store: "penny", category: "Fructe", unit: "1 kg", cardPrice: "7,99 lei" },
+            { name: "ALMETTE CREMA BRANZA", oldPrice: null, newPrice: 7.69, discount: null, store: "penny", category: "Lactate", unit: "150 g", cardPrice: "6,49 lei" },
+            { name: "STRUGURI NEGRI", oldPrice: null, newPrice: 7.49, discount: null, store: "penny", category: "Fructe", unit: "1 kg", cardPrice: "5,99 lei" },
+            { name: "NECTARINE", oldPrice: null, newPrice: 19.99, discount: null, store: "penny", category: "Fructe", unit: "1 kg", cardPrice: "12,99 lei" },
+            { name: "PRUNE", oldPrice: null, newPrice: 12.99, discount: null, store: "penny", category: "Fructe", unit: "1 kg", cardPrice: "7,99 lei" },
+            { name: "TOFFIFEE PRALINE", oldPrice: null, newPrice: 14.49, discount: null, store: "penny", category: "Dulciuri", unit: "125 g", cardPrice: "8,99 lei" },
+            { name: "ROSTAR PETIT BEURRE", oldPrice: null, newPrice: 8.09, discount: null, store: "penny", category: "Dulciuri", unit: "300 g", cardPrice: "5,49 lei" },
+            { name: "NIVEA CREME", oldPrice: null, newPrice: 11.05, discount: null, store: "penny", category: "Cosmetice", unit: "75 ml", cardPrice: "8,84 lei" },
+            
+            // Lidl (cataloage 02.03-08.03)
+            { name: "Piața Lidl - Legume proaspete", oldPrice: null, newPrice: 4.99, discount: null, store: "lidl", category: "Fructe", unit: "1 kg" },
+            { name: "DELUXE Cafea", oldPrice: 15.99, newPrice: 9.99, discount: 37, store: "lidl", category: "Cafea", unit: "200 g" },
+            { name: "Lupilu Scutece", oldPrice: 24.99, newPrice: 17.99, discount: 28, store: "lidl", category: "Bebelusi", unit: "42 buc" },
+            { name: "CRIVIT Bicicleta fitness", oldPrice: 199.99, newPrice: 99.99, discount: 50, store: "lidl", category: "Sport", unit: "1 buc" },
+            { name: "PARKSIDE Masina de gaurit", oldPrice: 179.99, newPrice: 89.99, discount: 50, store: "lidl", category: "Brico", unit: "1 buc" },
+            
+            // Auchan
+            { name: "Sfert anterior de porc", oldPrice: 24.99, newPrice: 18.99, discount: 24, store: "auchan", category: "Carne", unit: "1 kg" },
+            { name: "Auchan Lapte 3.5%", oldPrice: 8.49, newPrice: 5.99, discount: 29, store: "auchan", category: "Lactate", unit: "1 l" },
+            { name: "Auchan Oua M", oldPrice: 13.99, newPrice: 9.99, discount: 28, store: "auchan", category: "Lactate", unit: "10 buc" },
+        ];
+
+        let currentStore = 'all';
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            const filtered = products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(searchTerm);
+                const matchesStore = currentStore === 'all' || p.store === currentStore;
+                return matchesSearch && matchesStore;
+            });
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card">
+                    <div class="product-header">
+                        <span class="store-badge ${p.store}">${p.store === 'kaufland' ? 'Kaufland' : p.store === 'penny' ? 'Penny' : p.store === 'lidl' ? 'Lidl' : 'Auchan'}</span>
+                        <div class="product-name">${p.name}</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="prices">
+                            ${p.oldPrice ? `<span class="old-price">${p.oldPrice.toFixed(2)} lei</span>` : ''}
+                            <span class="new-price ${p.discount || p.cardPrice ? 'red' : ''}">${p.newPrice.toFixed(2)} lei</span>
+                        </div>
+                        ${p.discount ? `<span class="discount">-${p.discount}%</span>` : ''}
+                        ${p.cardPrice ? `<span class="card-price">Card ${p.store === 'penny' ? 'Penny' : 'Card'}: ${p.cardPrice}</span>` : ''}
+                        <div class="category">${p.category} | ${p.unit}</div>
+                        <button class="affiliate-btn">Vezi in magazin</button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('stats').textContent = `Afisare ${filtered.length} produse din ${products.length}`;
+        }
+
+        function filterStore(store, btn) {
+            currentStore = store;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderProducts);
+        document.getElementById('locationSelect').addEventListener('change', renderProducts);
+
+        renderProducts();
+    </script>
+</body>
+</html>
